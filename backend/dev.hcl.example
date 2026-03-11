@@ -1,0 +1,5 @@
+bucket         = "iac-agent-trial-tfstate-apne3"
+key            = "internal-k8s-poc/dev/terraform.tfstate"
+region         = "ap-northeast-3"
+dynamodb_table = "iac-agent-trial-terraform-locks"
+encrypt        = true

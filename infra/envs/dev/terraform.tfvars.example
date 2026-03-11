@@ -1,0 +1,37 @@
+region = "ap-northeast-3"
+azs    = ["ap-northeast-3a", "ap-northeast-3c"]
+
+vpc_cidr                = "10.20.0.0/16"
+private_app_a_cidr      = "10.20.0.0/19"
+private_app_b_cidr      = "10.20.32.0/19"
+private_endpoint_a_cidr = "10.20.64.0/24"
+firewall_a_cidr         = "10.20.65.0/24"
+public_nat_a_cidr       = "10.20.66.0/24"
+
+cluster_name       = "internal-k8s-poc-dev-eks"
+kubernetes_version = "1.31"
+
+gpu_instance_type = "g5.xlarge"
+gpu_min_size      = 0
+gpu_desired_size  = 0
+gpu_max_size      = 1
+
+gpu_taint_key    = "nvidia.com/gpu"
+gpu_taint_value  = "true"
+gpu_taint_effect = "NO_SCHEDULE"
+
+allowed_fqdns = [
+  "docker.io",
+  "registry-1.docker.io",
+  "auth.docker.io",
+  "index.docker.io",
+  "hub.docker.com",
+  "production.cloudflare.docker.com",
+  ".r2.cloudflarestorage.com",
+]
+
+bastion_instance_type = "t3.small"
+
+additional_cluster_admin_principal_arns = [
+  "arn:aws:iam::123456789012:role/aws-reserved/sso.amazonaws.com/ap-northeast-1/AWSReservedSSO_AdministratorAccess_xxxxxxxxxxxxxxxx",
+]

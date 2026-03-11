@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dockerhub-pull-test
+  namespace: default
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: test
+        image: busybox:1.36
+        command:
+        - sh
+        - -c
+        - echo test-ok
+  backoffLimit: 0
