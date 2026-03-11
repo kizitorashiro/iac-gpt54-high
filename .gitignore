@@ -1,5 +1,6 @@
 .terraform/
 tfplan
+tfplan*
 *.tfplan
 terraform.tfvars
 *.auto.tfvars
